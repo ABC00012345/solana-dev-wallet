@@ -56,6 +56,8 @@ It's aimed at developers, not end users: things like raw transaction bytes, inst
 - Tailwind CSS for styling
 
 ## Getting Started
+You can use the domain if you want to test it directly or you can also  run it locally:
+### Run locally
 
 ```bash
 git clone <repo-url>
