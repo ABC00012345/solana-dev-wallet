@@ -7,6 +7,13 @@ Connect a wallet, inspect its state, send funds, swap tokens, and watch everythi
 > **Status: actively evolving.** This project is early and under continuous development. A lot of what's described in the [Roadmap](#roadmap) below doesn't exist yet — it's the direction things are heading, not a changelog. Expect rough edges, and expect them to get fixed.
 
 ---
+<div style="display: flex; gap: 8px; align-items: center;">
+  <img src="Screenshot_20260722_232050.png" alt="Screenshot 1" style="width: 30%; height: auto;" />
+  <img src="Screenshot_20260722_232106.png" alt="Screenshot 2" style="width: 30%; height: auto;" />
+  <img src="Screenshot_20260722_232120.png" alt="Screenshot 3" style="width: 30%; height: auto;" />
+  <img src="Screenshot_20260722_232135.png" alt="Screenshot 4" style="width: 30%; height: auto;" />
+  <img src="Screenshot_20260722_232146.png" alt="Screenshot 5" style="width: 30%; height: auto;" />
+</div>
 
 ## Why this exists
 
