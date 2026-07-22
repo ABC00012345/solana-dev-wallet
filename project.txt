@@ -1,0 +1,5 @@
+
+
+ICON  |     Solana Dev Wallet
+
+SIDEBAR: Wallet, Send, Receive, Faucet, (Inspect)
