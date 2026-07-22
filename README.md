@@ -10,7 +10,7 @@ Connect a wallet, inspect its state, send funds, swap tokens, and watch everythi
 
 ## Why this exists
 
-Solana development involves a lot of context-switching: checking a balance here, decoding a transaction there, simulating something before you actually send it, tracking down why an RPC call silently failed. This project pulls that into a single dashboard so you can *see* what's happening — account state, token balances, transaction history, price data, swap routes, simulation results — instead of piecing it together from logs and separate tools.
+Solana development involves a lot of context-switching: checking a balance, decoding a transaction, simulating something before you actually send it, tracking down why an RPC call silently failed. This project pulls that into a single dashboard so you can *see* what's happening — account state, token balances, transaction history, price data, swap routes, simulation results — instead of piecing it together from logs and separate tools.
 
 It's aimed at developers, not end users: things like raw transaction bytes, instruction breakdowns, and simulation logs are surfaced deliberately, not hidden away.
 
@@ -51,7 +51,6 @@ It's aimed at developers, not end users: things like raw transaction bytes, inst
 - **Next.js** (App Router) with API routes as a server-side RPC proxy
 - **React** with `@solana/wallet-adapter-react`
 - **@solana/web3.js** and **@solana/spl-token** for transaction construction
-- **Jupiter Swap API** (`lite-api.jup.ag`) for swap quotes and routing
 - **CoinGecko API** for price history
 - Tailwind CSS for styling
 
