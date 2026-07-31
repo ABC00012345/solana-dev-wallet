@@ -6,6 +6,7 @@ import { ReceiveView } from "@/components/views/receive";
 import { SendView } from "@/components/views/send";
 import { SwapView } from "@/components/views/swap";
 import { WalletView } from "@/components/views/wallet";
+import { LogsView } from "@/components/views/logs";
 import { useState } from "react";
 
 export default function Home() {
@@ -23,7 +24,7 @@ export default function Home() {
       {activeTab === "receive" && <div><ReceiveView /></div>}
       {activeTab === "swap" && <div><SwapView /></div>}
       {activeTab === "faucet" && <div><FaucetView /></div>}
-      {activeTab === "inspector" && <div>Live Raw JSON-RPC Inspector</div>}
+      {activeTab === "inspector" && <LogsView />}
     </main>
     </div>
     </>

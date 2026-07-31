@@ -1,3 +1,5 @@
+import { logRpcStart, logRpcSettle } from "@/lib/rpcLogStore";
+
 export type SolanaCluster = "mainnet-beta" | "devnet" | "testnet";
 
 interface RpcRequest {
@@ -12,31 +14,68 @@ async function rpcCall<T>(
   params: any[],
   cluster: SolanaCluster
 ): Promise<T> {
-  const response = await fetch(`/api/solana?cluster=${cluster}`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      jsonrpc: "2.0",
-      id: 1,
-      method,
-      params,
-    } as RpcRequest),
-  });
+  const logId = logRpcStart(method, params, cluster);
+  const startedAt = Date.now();
 
-  if (!response.ok) {
-    const errData = await response.json().catch(() => ({}));
-    throw new Error(errData.error || `HTTP error ${response.status}`);
+  try {
+    const response = await fetch(`/api/solana?cluster=${cluster}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        jsonrpc: "2.0",
+        id: 1,
+        method,
+        params,
+      } as RpcRequest),
+    });
+
+    if (!response.ok) {
+      const errData = await response.json().catch(() => ({}));
+      const message = errData.error || `HTTP error ${response.status}`;
+      logRpcSettle(logId, {
+        status: "error",
+        error: message,
+        durationMs: Date.now() - startedAt,
+      });
+      throw new Error(message);
+    }
+
+    const data = await response.json();
+
+    if (data.error) {
+      const message = `Solana RPC Error: ${data.error.message}`;
+      logRpcSettle(logId, {
+        status: "error",
+        error: message,
+        durationMs: Date.now() - startedAt,
+      });
+      throw new Error(message);
+    }
+
+    logRpcSettle(logId, {
+      status: "success",
+      result: data.result,
+      durationMs: Date.now() - startedAt,
+    });
+
+    return data.result as T;
+  } catch (err) {
+    if (
+      err instanceof Error &&
+      (err.message.startsWith("Solana RPC Error:") || err.message.includes("HTTP error"))
+    ) {
+      // Already logged above.
+      throw err;
+    }
+    logRpcSettle(logId, {
+      status: "error",
+      error: err instanceof Error ? err.message : "Unknown error",
+      durationMs: Date.now() - startedAt,
+    });
+    throw err;
   }
-
-  const data = await response.json();
-
-  if (data.error) {
-    throw new Error(`Solana RPC Error: ${data.error.message}`);
-  }
-
-  return data.result as T;
 }
 
 // ---- getBalance ----
