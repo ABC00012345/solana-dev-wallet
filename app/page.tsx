@@ -6,7 +6,6 @@ import { ReceiveView } from "@/components/views/receive";
 import { SendView } from "@/components/views/send";
 import { SwapView } from "@/components/views/swap";
 import { WalletView } from "@/components/views/wallet";
-import Image from "next/image";
 import { useState } from "react";
 
 export default function Home() {
